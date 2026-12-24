@@ -1,34 +1,44 @@
 'use client'
-import { createContext, useContext, useState, useCallback, ReactNode } from 'react'
-import { FaceId, Phase } from '@/lib/cubeConstants'
+import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react'
+import { FACES, FaceId, Phase } from '@/lib/cubeConstants'
 
 interface CubeContextValue {
   phase: Phase
   activeFace: FaceId
-  previousFace: FaceId | null
   navigateTo: (face: FaceId) => void
-  setPhase: (phase: Phase) => void
 }
 
 const CubeContext = createContext<CubeContextValue | null>(null)
 
+// Section URLs use the visible label (#projects, #story) so they can be shared
+const hashFor = (face: FaceId) => (face === 'identity' ? '' : `#${FACES[face].label.toLowerCase()}`)
+
+function faceFromHash(): FaceId {
+  const hash = window.location.hash.toLowerCase()
+  return (Object.keys(FACES) as FaceId[]).find((f) => hash !== '' && hashFor(f) === hash) ?? 'identity'
+}
+
 export function CubeProvider({ children }: { children: ReactNode }) {
-  const [phase, setPhase] = useState<Phase>('loading')
   const [activeFace, setActiveFace] = useState<FaceId>('identity')
-  const [previousFace, setPreviousFace] = useState<FaceId | null>(null)
+
+  useEffect(() => {
+    const sync = () => setActiveFace(faceFromHash())
+    sync()
+    window.addEventListener('popstate', sync)
+    return () => window.removeEventListener('popstate', sync)
+  }, [])
 
   const navigateTo = useCallback((face: FaceId) => {
-    setPreviousFace(activeFace)
     setActiveFace(face)
-    if (face === 'identity') {
-      setPhase('hero')
-    } else {
-      setPhase('section')
+    if (face !== faceFromHash()) {
+      window.history.pushState(null, '', hashFor(face) || window.location.pathname)
     }
-  }, [activeFace])
+  }, [])
+
+  const phase: Phase = activeFace === 'identity' ? 'hero' : 'section'
 
   return (
-    <CubeContext.Provider value={{ phase, activeFace, previousFace, navigateTo, setPhase }}>
+    <CubeContext.Provider value={{ phase, activeFace, navigateTo }}>
       {children}
     </CubeContext.Provider>
   )

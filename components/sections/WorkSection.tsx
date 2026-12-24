@@ -1,125 +1,107 @@
-'use client'
+import Image from 'next/image'
 
-const ACCENT = '#D4A500'
-
-const PROJECTS = [
+const EXPLORED = [
   {
-    name: 'Facial Image Inpainting (VAE)',
-    role: 'Deep Learning · Computer Vision',
-    description:
-      'Built a custom Variational AutoEncoder in PyTorch to perform facial image inpainting on the CelebA dataset. The model learns latent representations of facial features and reconstructs missing image regions while preserving visual realism.',
-    tech: ['PyTorch', 'Python', 'Deep Learning', 'Computer Vision'],
+    name: 'Filling in missing parts of faces',
+    text: 'A variational autoencoder in PyTorch that reconstructs missing regions of face photos, trained on CelebA.',
+    href: 'https://github.com/rupangkan25/Inpainting-with-VAE',
   },
   {
-    name: 'Multimodal Emotion Recognition',
-    role: 'NLP · Audio · Classical ML',
-    description:
-      'Developed an emotion recognition pipeline on the MELD dataset by combining textual and audio information. Processed BERT-based text embeddings and audio feature encodings, applied deep autoencoders for dimensionality reduction, and trained Random Forest classifiers for emotion prediction.',
-    tech: ['Python', 'BERT', 'Scikit-Learn', 'Deep Autoencoders', 'Random Forest'],
+    name: 'Recognising emotion from speech and text',
+    text: 'Combines BERT text embeddings with audio features from the MELD dataset, then classifies emotion with a random forest.',
+    href: 'https://github.com/rupangkan25/Multimodal-Analysis-using-meld-dataset',
   },
   {
-    name: 'Energy Demand Forecasting (Transformers)',
-    role: 'Time Series · Transformers',
-    description:
-      'Designed a transformer-based forecasting framework to predict energy demand fluctuations across different regions of Delhi. Trained separate encoder-based transformer models and combined their outputs to improve forecasting accuracy.',
-    tech: ['PyTorch', 'Transformers', 'Time Series Forecasting', 'Machine Learning'],
-  },
-  {
-    name: 'FlyNow – Flight Booking Platform',
-    role: 'Full-Stack · MERN',
-    description:
-      'Developed responsive frontend components for a modern flight booking website using the MERN stack. Contributed to booking workflows, user dashboards, flight filtering interfaces, payment integration, and overall UI/UX improvements.',
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Razorpay'],
+    name: 'Forecasting energy demand in Delhi',
+    text: 'Separate transformer models for different regions of the city, with their outputs combined.',
   },
 ]
+
+const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 export default function WorkSection() {
   return (
     <div className="section-content">
-      <div className="section-eyebrow" style={{ color: ACCENT }}>EXPERIENCE</div>
-      <h2 className="section-title">Experience</h2>
+      <h2 className="section-title">Things I&apos;ve built</h2>
       <p className="section-subtitle">
-        Building intelligent systems and human-centered products at the
-        intersection of machine learning and software engineering — turning
-        research ideas into experiences that real people use.
+        Including this website: the cube is drawn live with Three.js, and it solves itself when you arrive.
       </p>
 
-      <div className="work-card">
-        <div className="work-card-header">
-          <div>
-            <div className="work-company">Adobe Inc.</div>
-            <div className="work-role">Software Engineering Intern</div>
-          </div>
-          <div className="work-meta">
-            <div>Noida, India</div>
-            <div>May – July 2026</div>
-          </div>
-        </div>
-        <div className="work-divider" style={{ background: ACCENT }} />
-        <p className="work-description">
-          Working on ML-powered features inside Adobe&apos;s ecosystem, focusing
-          on real-world user impact rather than isolated research benchmarks.
+      <article className="project">
+        <Image
+          src="/audioglobe.jpg"
+          alt="A round of Audioglobe: a dark world map with an audio player above it and a Guess button below"
+          width={993}
+          height={620}
+          sizes="(max-width: 768px) 100vw, 640px"
+          className="project-shot"
+        />
+        <h3 className="project-title">Audioglobe</h3>
+        <p className="body-text">
+          I love GeoGuessr, where you work out a place from what you see. I wanted to do it by sound. You
+          hear a real street recording, drop a pin on the map and find out how close you got.
         </p>
-        <ul className="focus-list" style={{ marginTop: 12 }}>
-          <li>· Collaborate with product managers, designers, and engineers to understand product requirements and workflows.</li>
-          <li>· Participate in product discussions, feature planning, and user-centric problem-solving.</li>
-          <li>· Translate business requirements and user needs into actionable product and engineering insights.</li>
-          <li>· Work within modern product development processes and Agile methodologies at industry scale.</li>
-          <li>· Strengthen skills in stakeholder communication, product thinking, and data-driven decision making.</li>
-        </ul>
-      </div>
-
-      <div className="focus-label" style={{ marginBottom: 16, fontSize: 12 }}>
-        Featured Projects
-      </div>
-
-      {PROJECTS.map(({ name, role, description, tech }) => (
-        <div key={name} className="work-card">
-          <div className="work-card-header">
-            <div>
-              <div className="work-company" style={{ fontSize: 17 }}>{name}</div>
-              <div className="work-role">{role}</div>
-            </div>
-          </div>
-          <div className="work-divider" style={{ background: ACCENT }} />
-          <p className="work-description">{description}</p>
-          <div className="timeline-tags" style={{ marginTop: 14 }}>
-            {tech.map((t) => (
-              <span key={t} className="tag">{t}</span>
-            ))}
-          </div>
+        <div className="project-links">
+          <a href="https://audioglobe.pages.dev" {...external} className="button-link">Play Audioglobe</a>
+          <span className="meta-text">JavaScript, MapLibre</span>
         </div>
-      ))}
+      </article>
 
-      <div className="focus-grid">
-        <div className="focus-area">
-          <div className="focus-label">Machine Learning</div>
-          <ul className="focus-list">
-            <li>Variational Autoencoders (VAEs)</li>
-            <li>NLP &amp; Transformer Models</li>
-            <li>Multimodal Emotion Recognition</li>
-            <li>Time Series Forecasting</li>
-            <li>PyTorch · TensorFlow · Scikit-learn</li>
-            <li>Feature Engineering &amp; Model Optimization</li>
-          </ul>
+      <article className="project">
+        <Image
+          src="/speffz-trainer.jpg"
+          alt="The trainer showing one cube sticker with its neighbour, and a keyboard of letters to answer with"
+          width={993}
+          height={620}
+          sizes="(max-width: 768px) 100vw, 640px"
+          className="project-shot"
+        />
+        <h3 className="project-title">Speffz Blindfolded Trainer</h3>
+        <p className="body-text">
+          To solve a cube blindfolded, you give every sticker a letter and memorise the letters. I kept
+          pausing to recall them, so I built the drill I needed: one sticker at a time, against the clock
+          if you want it.
+        </p>
+        <div className="project-links">
+          <a href="https://speffz-blindfolded-trainer.vercel.app" {...external} className="button-link">Try the trainer</a>
+          <a href="https://github.com/rupangkan19/Speffz-Blinfolded-Trainer-2.0" {...external} className="text-link">Code</a>
+          <span className="meta-text">React, TypeScript</span>
         </div>
-        <div className="focus-area">
-          <div className="focus-label">Frontend</div>
-          <ul className="focus-list">
-            <li>React · Next.js · JavaScript</li>
-            <li>Node.js · Express · MongoDB (MERN)</li>
-            <li>Three.js · GSAP</li>
-            <li>Responsive UI/UX Systems</li>
-            <li>REST APIs &amp; Payment Integration</li>
-            <li>Interactive Web Experiences</li>
-          </ul>
-        </div>
-      </div>
+      </article>
 
-      <div className="currently-section">
-        <div className="currently-label">Currently</div>
-        <div className="currently-value">Building at Adobe Experience Platform</div>
-      </div>
+      <article className="project">
+        <h3 className="project-title">FlyNow</h3>
+        <p className="body-text">
+          A flight booking website. I worked on the frontend: search filters, the booking flow, user
+          dashboards and payments.
+        </p>
+        <div className="project-links">
+          <a href="https://github.com/rupangkan25/FlyNow-Flight-Booking-Website" {...external} className="text-link">Code</a>
+          <span className="meta-text">React, Node.js, MongoDB, Razorpay</span>
+        </div>
+      </article>
+
+      <h3 className="section-heading">Experience</h3>
+      <ul className="row-list">
+        <li>
+          <h3>Adobe, Software Engineering Intern</h3>
+          <p className="meta-text">May – July 2026, Noida</p>
+          <p className="body-text" style={{ marginTop: 8 }}>
+            Worked on the search backend for Adobe&apos;s documentation: ingestion pipelines, hashing,
+            embeddings and vector search, using Elasticsearch and pgvector.
+          </p>
+        </li>
+      </ul>
+
+      <h3 className="section-heading">Machine learning I&apos;ve explored</h3>
+      <ul className="row-list">
+        {EXPLORED.map(({ name, text, href }) => (
+          <li key={name}>
+            <h3>{href ? <a href={href} {...external} className="text-link">{name}</a> : name}</h3>
+            <p className="body-text">{text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

@@ -16,11 +16,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'Rupangkan Mazumdar — Portfolio',
-  description: 'Software engineer, IIT Guwahati. Adobe intern. ML, React, and the beautiful intersection of both.',
-  keywords: ['Rupangkan Mazumdar', 'IIT Guwahati', 'Software Engineer', 'Adobe', 'Portfolio'],
+  description: 'Software engineer at IIT Guwahati. I like building apps and websites that are fun to use and useful in real life.',
+  keywords: ['Rupangkan Mazumdar', 'IIT Guwahati', 'Software Engineer', 'Portfolio'],
   openGraph: {
     title: 'Rupangkan Mazumdar',
-    description: 'A resilient dreamer. Always solving.',
+    description: 'Apps and websites that are fun to use and useful in real life.',
     type: 'website',
   },
 }

@@ -1,67 +1,54 @@
-'use client'
-
-const ACCENT = '#1B52C9'
-
-const interests = [
-  {
-    icon: '⬛',
-    title: 'Speedcubing',
-    body: 'The perfect mix of logic, intuition, and repetition. Speedcubing taught me to stay calm under pressure and find elegance in complexity.',
-  },
-  {
-    icon: '🎵',
-    title: 'Music',
-    body: 'I sing, play guitar, and explore music across languages and moods. Music became my way of understanding emotion beyond words.',
-  },
-  {
-    icon: '❓',
-    title: 'Quizzing',
-    body: 'Competitive quizzing trained me to connect ideas across domains — science, history, culture, technology, and beyond.',
-  },
-  {
-    icon: '✈️',
-    title: 'Travel',
-    body: 'From Assam to Tokyo, every place has changed how I think. Travel, for me, is less about destinations and more about perspective.',
-  },
-  {
-    icon: '⚽',
-    title: 'Football & Cricket',
-    body: 'Team sports keep me grounded. Football and cricket taught me coordination, resilience, and how individual effort fits into a bigger game plan.',
-  },
-  {
-    icon: '💻',
-    title: 'Competitive Programming',
-    body: 'I love wrestling with algorithmic problems and data structures. Competitive programming sharpens my problem-solving instincts and patience.',
-  },
-  {
-    icon: '🍜',
-    title: 'Food & Conversations',
-    body: 'Some of the best ideas begin over chai, street food, or late-night conversations. I value people who are passionate about what they build.',
-  },
+const CUBING = [
+  { label: '3x3 personal best', value: '6.8 seconds' },
+  { label: 'Peak national rank', value: '27' },
+  { label: 'WCA competition medals', value: '17' },
+  { label: 'Cubing since', value: '2016' },
 ]
 
 export default function LifeSection() {
   return (
     <div className="section-content">
-      <div className="section-eyebrow" style={{ color: ACCENT }}>LIFE</div>
-      <h2 className="section-title">Beyond the Code</h2>
-      <p className="section-subtitle">
-        Technology is only one part of who I am. Curiosity shows up
-        everywhere — in puzzles, music, conversations, and the way I experience
-        the world.
-      </p>
+      <h2 className="section-title">Away from code</h2>
+      <p className="section-subtitle">The cube on this site isn&apos;t just decoration.</p>
 
-      <div className="interests-list">
-        {interests.map(({ icon, title, body }) => (
-          <div key={title} className="interest-item">
-            <div className="interest-icon">{icon}</div>
-            <div className="interest-body">
-              <div className="interest-title">{title}</div>
-              <p className="interest-text">{body}</p>
-            </div>
+      <h3 className="project-title">Speedcubing</h3>
+      <dl className="facts">
+        {CUBING.map(({ label, value }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
+      <p className="body-text">
+        I also enjoy Pyraminx, Megaminx, 2x2 and one-handed solving, and I can solve a 3x3 blindfolded.{' '}
+        <a
+          href="https://www.worldcubeassociation.org/persons/2018MAZU07"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link"
+        >
+          See my WCA profile
+        </a>
+      </p>
+
+      <h3 className="section-heading">Quizzing</h3>
+      <p className="body-text">
+        I&apos;ve been quizzing since school, but it got serious at IIT Guwahati. I represented the institute
+        at the Inter IIT Cultural Meet at IIT Patna in 2024, and at Nihilanth, the inter IIT-IIM quiz
+        festival. In 2025 I hosted the freshers&apos; quiz.
+      </p>
+
+      <h3 className="section-heading">Music</h3>
+      <p className="body-text">
+        I taught myself guitar, and I&apos;ll play and sing pretty much anything. No stage, just evenings
+        jamming with friends.
+      </p>
+
+      <h3 className="section-heading">And the rest</h3>
+      <p className="body-text">
+        Football, cricket, travelling, and long conversations over chai and street food.
+      </p>
     </div>
   )
 }

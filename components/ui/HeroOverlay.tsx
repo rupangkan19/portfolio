@@ -1,69 +1,39 @@
 'use client'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useCube } from '@/context/CubeContext'
+import { FACES, NAV_FACES } from '@/lib/cubeConstants'
 
-interface HeroOverlayProps {
-  visible: boolean
-}
+export default function HeroOverlay({ visible }: { visible: boolean }) {
+  const { navigateTo } = useCube()
 
-export default function HeroOverlay({ visible }: HeroOverlayProps) {
   return (
-    <AnimatePresence>
+    <AnimatePresence initial={false}>
       {visible && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
           className="hero-overlay"
         >
-          {/* Top-left name block */}
           <div className="hero-name-block">
-            <motion.div
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="hero-eyebrow"
-            >
-              Software Engineer · IIT Guwahati
-            </motion.div>
-            <motion.h1
-              initial={{ y: 40, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="hero-name"
-            >
+            <p className="hero-eyebrow">Software Engineer · IIT Guwahati</p>
+            <h1 className="hero-name">
               Rupangkan<br />Mazumdar
-            </motion.h1>
-            <motion.p
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.6, ease: 'easeOut' }}
-              className="hero-tagline"
-            >
-              A resilient dreamer. Always solving.
-            </motion.p>
+            </h1>
+            <p className="hero-tagline">
+              I like building apps and websites that are fun to use and useful in real life.
+            </p>
+            <nav className="hero-nav" aria-label="Sections">
+              {NAV_FACES.map((face) => (
+                <button key={face} onClick={() => navigateTo(face)} className="hero-nav-item">
+                  <span className="hero-nav-dot" style={{ background: FACES[face].color }} />
+                  {FACES[face].label}
+                </button>
+              ))}
+            </nav>
           </div>
-
-          {/* Bottom instruction */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
-            className="hero-instruction"
-          >
-            <span className="instruction-dot" />
-            Click any face to explore
-          </motion.div>
-
-          {/* Bottom-right location */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-            className="hero-location"
-          >
-            Adobe Intern · IIT Guwahati · Tezpur, Assam
-          </motion.div>
+          <p className="hero-instruction">Or click a face of the cube</p>
         </motion.div>
       )}
     </AnimatePresence>

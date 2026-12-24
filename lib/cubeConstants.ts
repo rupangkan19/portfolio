@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 
 export type FaceId = 'identity' | 'work' | 'story' | 'skills' | 'life' | 'contact'
-export type Phase = 'loading' | 'assembling' | 'hero' | 'transitioning' | 'section'
+export type Phase = 'hero' | 'section'
 
 // Each face's accent color and target cube rotation to bring it front (+Z toward camera)
 export const FACES: Record<FaceId, {
@@ -23,7 +23,7 @@ export const FACES: Record<FaceId, {
     normal: [0, 0, 1],
   },
   work: {
-    label: 'Work',
+    label: 'Projects',
     color: '#D4A500',
     darkColor: '#A07A00',
     textColor: '#0D0D0D',
@@ -63,6 +63,9 @@ export const FACES: Record<FaceId, {
     normal: [0, -1, 0],
   },
 }
+
+// Menu order
+export const NAV_FACES: FaceId[] = ['work', 'story', 'skills', 'life', 'contact']
 
 // Face color lookup by cubie axis position
 export const FACE_COLORS = {

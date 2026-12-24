@@ -1,14 +1,3 @@
-'use client'
-
-const ACCENT = '#1A7A43'
-
-const achievements = [
-  { label: 'AIR 4', sub: 'Naukri EROH 2025' },
-  { label: 'Winner', sub: 'Talent for Japan 2025' },
-  { label: 'SWE Intern', sub: 'Adobe Inc.' },
-  { label: 'ML + Frontend', sub: 'Projects & Research' },
-]
-
 function LinkedInIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -45,31 +34,26 @@ function EmailIcon() {
 export default function ContactSection() {
   return (
     <div className="section-content">
-      <div className="section-eyebrow" style={{ color: ACCENT }}>CONTACT</div>
-      <h2 className="section-title">Let&apos;s Connect</h2>
+      <h2 className="section-title">Say hello</h2>
       <p className="section-subtitle">
-        Undergraduate at IIT Guwahati, passionate about machine learning,
-        software engineering, and building thoughtful digital experiences.
+        I graduate in 2027, and I&apos;m exploring roles in software and machine learning. If you&apos;ve
+        played Audioglobe, I&apos;d love to hear what you thought.
       </p>
 
-      <div className="achievements-grid">
-        {achievements.map(({ label, sub }) => (
-          <div key={label + sub} className="achievement-card">
-            <div className="achievement-label">{label}</div>
-            <div className="achievement-sub">{sub}</div>
-          </div>
-        ))}
-      </div>
-
       <div className="contact-links">
+        <a href="mailto:rupangkan19mazumdar@gmail.com" className="contact-link">
+          <div className="contact-link-name"><EmailIcon />Email</div>
+          <div className="contact-link-handle">rupangkan19mazumdar@gmail.com</div>
+        </a>
+
         <a
           href="https://in.linkedin.com/in/rupangkan-mazumdar"
           target="_blank"
           rel="noopener noreferrer"
           className="contact-link"
         >
-          <div className="contact-link-icon"><LinkedInIcon /></div>
-          <div className="contact-link-handle">rupangkan-mazumdar →</div>
+          <div className="contact-link-name"><LinkedInIcon />LinkedIn</div>
+          <div className="contact-link-handle">rupangkan-mazumdar</div>
         </a>
 
         <a
@@ -78,8 +62,8 @@ export default function ContactSection() {
           rel="noopener noreferrer"
           className="contact-link"
         >
-          <div className="contact-link-icon"><InstagramIcon /></div>
-          <div className="contact-link-handle">@rupangkan_19 →</div>
+          <div className="contact-link-name"><InstagramIcon />Instagram</div>
+          <div className="contact-link-handle">@rupangkan_19</div>
         </a>
 
         <a
@@ -88,20 +72,9 @@ export default function ContactSection() {
           rel="noopener noreferrer"
           className="contact-link"
         >
-          <div className="contact-link-icon"><GitHubIcon /></div>
-          <div className="contact-link-handle">github.com/rupangkan25 →</div>
+          <div className="contact-link-name"><GitHubIcon />GitHub</div>
+          <div className="contact-link-handle">github.com/rupangkan25</div>
         </a>
-
-        <a href="mailto:rupangkan19mazumdar@gmail.com" className="contact-link">
-          <div className="contact-link-icon"><EmailIcon /></div>
-          <div className="contact-link-handle">rupangkan19mazumdar@gmail.com →</div>
-        </a>
-      </div>
-
-      <div className="contact-footer">
-        Currently interning at <strong>Adobe Inc.</strong> · B.Tech in Electrical
-        Engineering (Expected 2027) · Exploring opportunities in ML engineering,
-        product development, and intelligent systems.
       </div>
     </div>
   )

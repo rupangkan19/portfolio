@@ -1,9 +1,7 @@
 'use client'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useCube } from '@/context/CubeContext'
-import { FACES, FaceId } from '@/lib/cubeConstants'
-
-const NAV_FACES: FaceId[] = ['story', 'work', 'skills', 'life', 'contact']
+import { FACES, NAV_FACES } from '@/lib/cubeConstants'
 
 export default function Sidebar() {
   const { phase, activeFace, navigateTo } = useCube()
@@ -23,12 +21,13 @@ export default function Sidebar() {
           <button
             onClick={() => navigateTo('identity')}
             className="sidebar-back"
+            aria-label="Home"
           >
-            ← Home
+            ← <span>Home</span>
           </button>
 
           {/* Section nav */}
-          <nav className="sidebar-nav">
+          <nav className="sidebar-nav" aria-label="Sections">
             {NAV_FACES.map((face) => {
               const isActive = activeFace === face
               const color = FACES[face].color
@@ -37,7 +36,8 @@ export default function Sidebar() {
                   key={face}
                   onClick={() => navigateTo(face)}
                   className={`sidebar-nav-item ${isActive ? 'active' : ''}`}
-                  style={isActive ? { color } : {}}
+                  aria-current={isActive ? 'page' : undefined}
+                  style={{ '--face': color } as React.CSSProperties}
                 >
                   <span
                     className="sidebar-dot"
