@@ -22,11 +22,7 @@ function drawLabel(text: string, color: string) {
 // Name printed on the centre sticker of a face
 export default function FaceLabel({ face }: { face: FaceId }) {
   const { label, textColor, rotation } = FACES[face]
-  // The white front face opens the projects, so it carries that name
-  const texture = useMemo(
-    () => drawLabel(face === 'identity' ? FACES.work.label : label, textColor),
-    [face, label, textColor],
-  )
+  const texture = useMemo(() => drawLabel(label, textColor), [label, textColor])
   useEffect(() => () => texture.dispose(), [texture])
 
   // Undoing the rotation that brings a face to the front lands the label upright on that face

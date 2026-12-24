@@ -29,10 +29,18 @@ export default function WorkSection() {
 
       <article className="project">
         <Image
-          src="/audioglobe.jpg"
-          alt="A round of Audioglobe: a dark world map with an audio player above it and a Guess button below"
+          src="/audioglobe-start.jpg"
+          alt="Audioglobe's start screen: Real street recordings from around the world. Listen, drop a pin, see how close you got."
           width={993}
-          height={620}
+          height={558}
+          sizes="(max-width: 768px) 100vw, 640px"
+          className="project-shot"
+        />
+        <Image
+          src="/audioglobe-result.jpg"
+          alt="The end of a round: a line on the map from the guess to Mexico City, with the distance and points"
+          width={993}
+          height={558}
           sizes="(max-width: 768px) 100vw, 640px"
           className="project-shot"
         />
@@ -44,6 +52,28 @@ export default function WorkSection() {
         <div className="project-links">
           <a href="https://audioglobe.pages.dev" {...external} className="button-link">Play Audioglobe</a>
           <span className="meta-text">JavaScript, MapLibre</span>
+        </div>
+      </article>
+
+      <article className="project">
+        <Image
+          src="/sunspot.jpg"
+          alt="SunSpot showing a 3D map coloured by hours of sun, next to one spot's result: 9 hours 35 minutes of direct sun today"
+          width={1250}
+          height={626}
+          sizes="(max-width: 768px) 100vw, 640px"
+          className="project-shot"
+        />
+        <h3 className="project-title">SunSpot</h3>
+        <p className="body-text">
+          The forecast says sunny, but your balcony is in the shadow of the building next door. SunSpot
+          tells you when a balcony, lawn or rooftop gets direct sun, and for how long. Two of us built it
+          for AWS Winter Hacks 2026.
+        </p>
+        <div className="project-links">
+          <a href="https://main.d2y3v5jq3ucq9s.amplifyapp.com" {...external} className="button-link">Open SunSpot</a>
+          <a href="https://github.com/Samik123Mit/SunSpot" {...external} className="text-link">Code</a>
+          <span className="meta-text">React, TypeScript, Python, AWS</span>
         </div>
       </article>
 
@@ -68,30 +98,6 @@ export default function WorkSection() {
           <span className="meta-text">React, TypeScript</span>
         </div>
       </article>
-
-      <article className="project">
-        <h3 className="project-title">FlyNow</h3>
-        <p className="body-text">
-          A flight booking website. I worked on the frontend: search filters, the booking flow, user
-          dashboards and payments.
-        </p>
-        <div className="project-links">
-          <a href="https://github.com/rupangkan25/FlyNow-Flight-Booking-Website" {...external} className="text-link">Code</a>
-          <span className="meta-text">React, Node.js, MongoDB, Razorpay</span>
-        </div>
-      </article>
-
-      <h3 className="section-heading">Experience</h3>
-      <ul className="row-list">
-        <li>
-          <h3>Adobe, Software Engineering Intern</h3>
-          <p className="meta-text">May – July 2026, Noida</p>
-          <p className="body-text" style={{ marginTop: 8 }}>
-            Worked on the search backend for Adobe&apos;s documentation: ingestion pipelines, hashing,
-            embeddings and vector search, using Elasticsearch and pgvector.
-          </p>
-        </li>
-      </ul>
 
       <h3 className="section-heading">Machine learning I&apos;ve explored</h3>
       <ul className="row-list">

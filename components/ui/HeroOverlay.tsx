@@ -1,7 +1,7 @@
 'use client'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useCube } from '@/context/CubeContext'
-import { FACES, NAV_FACES } from '@/lib/cubeConstants'
+import { FACES, FACE_COLORS, NAV_FACES } from '@/lib/cubeConstants'
 
 export default function HeroOverlay({ visible }: { visible: boolean }) {
   const { navigateTo } = useCube()
@@ -27,7 +27,7 @@ export default function HeroOverlay({ visible }: { visible: boolean }) {
             <nav className="hero-nav" aria-label="Sections">
               {NAV_FACES.map((face) => (
                 <button key={face} onClick={() => navigateTo(face)} className="hero-nav-item">
-                  <span className="hero-nav-dot" style={{ background: FACES[face].color }} />
+                  <span className="hero-nav-dot" style={{ background: FACE_COLORS[face] }} />
                   {FACES[face].label}
                 </button>
               ))}

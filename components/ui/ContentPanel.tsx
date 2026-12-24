@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useCube } from '@/context/CubeContext'
 import { FACES } from '@/lib/cubeConstants'
 import WorkSection from '@/components/sections/WorkSection'
+import ExperienceSection from '@/components/sections/ExperienceSection'
 import StorySection from '@/components/sections/StorySection'
 import SkillsSection from '@/components/sections/SkillsSection'
 import LifeSection from '@/components/sections/LifeSection'
@@ -10,6 +11,7 @@ import ContactSection from '@/components/sections/ContactSection'
 
 const SECTION_MAP = {
   work: WorkSection,
+  experience: ExperienceSection,
   story: StorySection,
   skills: SkillsSection,
   life: LifeSection,

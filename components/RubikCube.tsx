@@ -11,6 +11,7 @@ import {
   detectFaceFromNormal,
   shortestAngle,
   FACES,
+  NAV_FACES,
   FaceId,
   Phase,
 } from '@/lib/cubeConstants'
@@ -199,7 +200,7 @@ export default function RubikCube({ activeFace, phase, onFaceClick }: RubikCubeP
             faceColors={CUBIE_COLORS[i]}
           />
         ))}
-        {solved && (Object.keys(FACES) as FaceId[]).map((face) => <FaceLabel key={face} face={face} />)}
+        {solved && NAV_FACES.map((face) => <FaceLabel key={face} face={face} />)}
       </group>
     </group>
   )

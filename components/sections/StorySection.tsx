@@ -43,9 +43,8 @@ export default function StorySection() {
             I study Electronics and Electrical Engineering, with a minor in Computer Science. This is
             where I got into algorithms, machine learning and building for the web.
           </p>
-        </Stop>
-
-        <Stop title="Japan" meta="Talent for Japan, winner, 2025">
+          <h4 className="timeline-subtitle">Japan</h4>
+          <p className="meta-text" style={{ marginBottom: 8 }}>Talent for Japan, winner, 2025</p>
           <p className="body-text">
             Winning the Talent for Japan programme took me to Japan. It felt like a place where
             discipline, craftsmanship and imagination live side by side.
@@ -54,8 +53,10 @@ export default function StorySection() {
           <Photo src="/talent-for-japan.jpg" alt="Rupangkan in Japan in winter, wearing a Talent for Japan badge, with snowy mountains behind" />
         </Stop>
 
-        <Stop title="Naukri EROH 2025" meta="Competition">
-          <p className="body-text">All India Rank 4.</p>
+        <Stop title="Internship at Adobe" meta="Noida, May – July 2026">
+          <p className="body-text">
+            My first time building for production, on the search behind Adobe&apos;s documentation.
+          </p>
         </Stop>
       </div>
     </div>

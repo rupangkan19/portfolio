@@ -28,11 +28,9 @@ function Scene() {
   const { playClick } = useSound()
 
   const handleFaceClick = (face: FaceId) => {
-    // The white front face is the biggest target, so it opens the projects
-    const target: FaceId = face === 'identity' ? 'work' : face
-    if (target === activeFace) return
+    if (face === activeFace) return
     playClick()
-    navigateTo(target)
+    navigateTo(face)
   }
 
   return (

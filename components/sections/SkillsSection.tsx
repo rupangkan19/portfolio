@@ -1,8 +1,8 @@
 const SKILLS = [
   { title: 'Languages', items: 'C++, Python, JavaScript, TypeScript, SQL' },
-  { title: 'Web', items: 'React, Next.js, Node.js, Three.js', used: 'This site, the Speffz trainer and FlyNow' },
-  { title: 'Search and data', items: 'Elasticsearch, pgvector, embeddings, ingestion pipelines', used: 'My internship at Adobe' },
+  { title: 'Web', items: 'React, Next.js, Node.js, Three.js', used: 'This site and the Speffz trainer, among others' },
   { title: 'Machine learning', items: 'PyTorch, Scikit-learn, transformers, autoencoders', used: 'The machine learning projects' },
+  { title: 'Search and data', items: 'Elasticsearch, pgvector, embeddings, ingestion pipelines', used: 'My internship at Adobe' },
 ]
 
 export default function SkillsSection() {
