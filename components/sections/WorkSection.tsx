@@ -79,6 +79,36 @@ export default function WorkSection() {
 
       <article className="project">
         <Image
+          src="/bird-by-ear-question.jpg"
+          alt="A round of Bird by Ear: a bird call playing, and four birds to choose from, named in Assamese and English"
+          width={1120}
+          height={624}
+          sizes="(max-width: 768px) 100vw, 640px"
+          className="project-shot"
+        />
+        <Image
+          src="/bird-by-ear-answer.jpg"
+          alt="The answer: a black kite with its wings spread against a blue sky"
+          width={1120}
+          height={1086}
+          sizes="(max-width: 768px) 100vw, 640px"
+          className="project-shot"
+        />
+        <h3 className="project-title">Bird by Ear</h3>
+        <p className="body-text">
+          You hear a real bird call from India and guess the bird. Pick your state and you get the birds
+          that live there, with their local names where I have them. The game covers 53 birds, with names
+          in 12 languages so far.
+        </p>
+        <div className="project-links">
+          <a href="https://rupangkan19.github.io/bird-by-ear/" {...external} className="button-link">Play Bird by Ear</a>
+          <a href="https://github.com/rupangkan19/bird-by-ear" {...external} className="text-link">Code</a>
+          <span className="meta-text">JavaScript</span>
+        </div>
+      </article>
+
+      <article className="project">
+        <Image
           src="/speffz-trainer.jpg"
           alt="The trainer showing one cube sticker with its neighbour, and a keyboard of letters to answer with"
           width={993}
