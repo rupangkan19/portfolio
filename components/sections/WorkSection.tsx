@@ -101,7 +101,7 @@ export default function WorkSection() {
           in 12 languages so far.
         </p>
         <div className="project-links">
-          <a href="https://rupangkan19.github.io/bird-by-ear/" {...external} className="button-link">Play Bird by Ear</a>
+          <a href="https://bird-by-ear.pages.dev/" {...external} className="button-link">Play Bird by Ear</a>
           <a href="https://github.com/rupangkan19/bird-by-ear" {...external} className="text-link">Code</a>
           <span className="meta-text">JavaScript</span>
         </div>
